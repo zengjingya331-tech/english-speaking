@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="每天练习一点英语口语，用听说练习和学习记录稳步提升。">
+  <title>Speakly — 英语口语练习</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Speakly 首页"><span class="brand-mark">s<span>·</span></span><span>speakly</span></a>
+      <div class="side-label">学习空间</div>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link active" href="#home" data-view="home"><span class="nav-icon">⌂</span>学习概览</a>
+        <a class="nav-link" href="#courses" data-view="courses"><span class="nav-icon">▤</span>口语课程</a>
+        <a class="nav-link" href="#practice" data-view="practice"><span class="nav-icon">◉</span>跟读练习</a>
+        <a class="nav-link" href="#history" data-view="history"><span class="nav-icon">◷</span>练习记录</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="streak-card"><div class="streak-top"><span class="streak-emoji">✦</span><span class="streak-count" id="streak-count">0 天</span></div><strong>保持练习节奏</strong><p>每天开口 10 分钟，让英语成为习惯。</p><div class="week-dots" id="week-dots"></div></div>
+      <button class="profile-button" id="profile-button"><span class="avatar" id="avatar">S</span><span class="profile-copy"><strong id="profile-name">学习者</strong><small id="profile-subtitle">免费学习账号</small></span><span class="profile-menu">···</span></button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" aria-label="打开菜单">☰</button>
+        <div class="breadcrumb"><span>学习空间</span><span class="crumb-separator">/</span><strong id="page-title">学习概览</strong></div>
+        <div class="topbar-right"><span class="today-label" id="today-label"></span><button class="top-avatar" id="top-avatar" aria-label="登录">S</button></div>
+      </header>
+      <div class="content-wrap">
+        <section class="view active" id="view-home">
+          <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span>你的英语练习空间</div><h1>每一次开口，<span>都算进步。</span></h1><p class="welcome-subtitle">准备好开始今天的练习了吗？循序渐进，自信表达。</p></div><div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span><div class="art-bubble">Hello!<span>↗</span></div><div class="art-speech">Aa</div></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon purple">◷</div><div class="stat-label">累计练习时长</div><div class="stat-value"><span id="total-minutes">0</span><small>分钟</small></div><div class="stat-foot">坚持每天练一点</div></article>
+            <article class="stat-card"><div class="stat-icon mint">◎</div><div class="stat-label">完成练习</div><div class="stat-value"><span id="total-sessions">0</span><small>次</small></div><div class="stat-foot">每一次都值得记录</div></article>
+            <article class="stat-card"><div class="stat-icon amber">↗</div><div class="stat-label">平均练习得分</div><div class="stat-value"><span id="average-score">—</span><small id="score-unit"></small></div><div class="stat-foot">基于语音识别匹配度</div></article>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>为你推荐</h2></div><button class="text-button" data-go="courses">全部课程 <span>→</span></button></div>
+          <div class="course-grid" id="featured-courses"></div>
+          <div class="bottom-grid"><section class="panel progress-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR WEEK</div><h3>本周练习</h3></div><span class="subtle-tag">最近 7 天</span></div><div class="weekly-chart" id="weekly-chart"></div></section><section class="panel recent-panel"><div class="panel-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>最近练习</h3></div><button class="text-button small" data-go="history">查看全部 →</button></div><div id="recent-list" class="recent-list"></div></section></div>
+        </section>
+
+        <section class="view" id="view-courses"><div class="page-intro"><div class="eyebrow">LEARN AT YOUR OWN PACE</div><h1>口语课程</h1><p>从日常对话到职场表达，找到适合你的练习主题。</p></div><div class="filter-row" id="course-filters"><button class="filter-chip selected" data-filter="全部">全部课程</button><button class="filter-chip" data-filter="日常生活">日常生活</button><button class="filter-chip" data-filter="旅行出行">旅行出行</button><button class="filter-chip" data-filter="职场英语">职场英语</button></div><div class="course-grid all-courses" id="all-courses"></div></section>
+
+        <section class="view" id="view-practice"><div class="page-intro"><div class="eyebrow">LISTEN · REPEAT · IMPROVE</div><h1>跟读练习</h1><p>先听示范，再大声跟读。练习结果会保存在本机浏览器中。</p></div><div class="practice-layout"><aside class="practice-lesson panel"><div class="lesson-cover" id="lesson-cover"><span>✦</span><small>口语情景</small></div><div class="lesson-meta"><span class="category-pill" id="lesson-category">日常生活</span><span id="lesson-duration">约 2 分钟</span></div><h2 id="lesson-title">点选一节课程开始练习</h2><p id="lesson-description">跟着示范音频练习常用表达。</p><div class="lesson-progress"><span id="phrase-count">0 句练习</span><span id="phrase-position">—</span></div><div class="progress-track"><span id="phrase-progress"></span></div><div class="phrase-controls"><button class="secondary-button" id="previous-phrase">← 上一句</button><button class="secondary-button" id="next-phrase">下一句 →</button></div></aside><div class="practice-main panel"><div class="practice-stage"><div class="stage-top"><span class="stage-label"><span class="live-dot"></span>跟读训练</span><span class="step-counter" id="step-counter">选择课程</span></div><div class="phrase-area"><div class="phrase-hint">听一听，然后试着说出来</div><div class="phrase-text" id="phrase-text">Choose a lesson to get started.</div><div class="phrase-translation" id="phrase-translation">选择左侧的课程，开始你的口语练习</div><button class="listen-button" id="listen-button"><span>▶</span>听示范</button></div><div class="record-area"><button class="record-button" id="record-button" disabled><span class="mic-icon">⌁</span><span class="record-text">开始跟读</span></button><div class="record-hint" id="record-hint">点击麦克风，读出上方的英文句子</div><div class="recognition-result" id="recognition-result" aria-live="polite"></div></div><div class="assessment" id="assessment" hidden><div class="assessment-score"><span id="assessment-number">0</span><small>匹配度</small></div><div class="assessment-copy"><strong id="assessment-title">练习完成</strong><p id="assessment-detail"></p></div><button class="secondary-button" id="retry-button">再试一次</button></div></div><div class="practice-footer"><span>✦ 小提示：放慢语速，注意句子里的重音和连读。</span><span>练习记录自动保存</span></div></div></div></section>
+
+        <section class="view" id="view-history"><div class="page-intro history-intro"><div><div class="eyebrow">YOUR PRACTICE JOURNEY</div><h1>练习记录</h1><p>每一次开口，都是向前的一步。</p></div><button class="secondary-button" id="clear-history">清空记录</button></div><div class="history-summary stats-grid"><article class="stat-card"><div class="stat-label">练习总次数</div><div class="stat-value"><span id="history-sessions">0</span><small>次</small></div></article><article class="stat-card"><div class="stat-label">练习总时长</div><div class="stat-value"><span id="history-minutes">0</span><small>分钟</small></div></article><article class="stat-card"><div class="stat-label">最佳匹配度</div><div class="stat-value"><span id="best-score">—</span><small id="best-unit"></small></div></article></div><div class="panel history-panel"><div class="panel-heading"><div><div class="eyebrow">ALL SESSIONS</div><h3>所有练习</h3></div><span class="subtle-tag" id="history-count">0 条记录</span></div><div id="history-list" class="history-list"></div></div><p class="privacy-note">记录仅保存在当前浏览器的本地存储中，不会上传到服务器。</p></section>
+      </div>
+      <footer class="site-footer"><span>Speakly <span class="footer-dot">·</span> Find your voice.</span><span>一点点练习，也会有大大的进步。</span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="login-modal" hidden><div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title"><button class="modal-close" id="close-login" aria-label="关闭">×</button><div class="modal-logo">s<span>·</span></div><div class="eyebrow">WELCOME TO SPEAKLY</div><h2 id="login-title">开始你的练习</h2><p>输入名字，保存你的学习进度。</p><form id="login-form"><label for="login-name">你的名字</label><input id="login-name" name="name" placeholder="例如：Alex" maxlength="32" required><label for="login-email">邮箱（选填）</label><input id="login-email" name="email" type="email" placeholder="you@example.com"><button class="primary-button" type="submit">继续学习 <span>→</span></button></form><small class="demo-note">这是演示登录，信息只保存在你的浏览器中。</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
